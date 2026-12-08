@@ -15,7 +15,7 @@ import { forgetPending, rememberPending, updatePending } from './persistence';
  *   POST /intents           { tx, intent, relayData }, tx unsigned
  *        wallet signs tx on the source network
  *   POST /submit-tx         the backend relays, posts execution and wakes the solvers
- *   GET  /submit-tx/status  poll until solved | failed
+ *   GET  /submit-tx/status  poll until solved | failed | abandonedAt set
  */
 
 export type Phase =
@@ -242,12 +242,23 @@ export async function executeSweep(
         forgetPending(txHash);
         return { phase: 'done', fillTxHash: st.fillTxHash, cancellable: false };
       }
-      if (st.status === 'failed') {
-        updatePending(txHash, { status: 'failed' });
+      if (st.status === 'failed' || st.abandonedAt) {
+        const open = st.intentCancelled !== true && !st.relayedForRefundAt;
+        updatePending(txHash, {
+          status: st.status === 'failed' ? 'failed' : 'abandoned',
+          intentCancelled: st.intentCancelled,
+          relayedForRefundAt: st.relayedForRefundAt,
+        });
         return {
           phase: 'failed',
-          cancellable: true,
-          error: st.userMessage ?? 'The solvers could not fill this one. Cancel it for a refund.',
+          cancellable: open,
+          error:
+            st.userMessage ??
+            (st.relayedForRefundAt
+              ? 'SODAX gave up on this one and has already relayed a refund to the source network.'
+              : st.status === 'failed'
+                ? 'The solvers could not fill this one. Cancel it for a refund.'
+                : 'SODAX stopped processing this one and flagged it for manual review. Cancel it for a refund.'),
         };
       }
       updatePending(txHash, { status: st.status });

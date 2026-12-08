@@ -18,6 +18,10 @@ export type PendingSweep = {
   at: number;
   /** last status the app saw */
   status?: string;
+  /** from /submit-tx/status: an on-chain INTENT_CANCELLED event exists */
+  intentCancelled?: boolean;
+  /** from /submit-tx/status: the expired swap was already relayed for refund */
+  relayedForRefundAt?: string;
 };
 
 const KEY = 'justsweepit:pending:v2';

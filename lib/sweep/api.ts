@@ -63,6 +63,12 @@ export type SubmitStatus = {
   hubTxHash?: string;
   fillTxHash?: string;
   userMessage?: string;
+  /** Set when the backend abandoned the swap: terminal, like `failed`. */
+  abandonedAt?: string;
+  /** Set when an expired swap was relayed for refund; the refund is already on its way. */
+  relayedForRefundAt?: string;
+  /** True when an on-chain INTENT_CANCELLED event exists for this swap's intent. */
+  intentCancelled?: boolean;
 };
 
 /** GET /submit-tx/status, unwrapping the `{ success, data }` envelope. */
@@ -73,6 +79,9 @@ export async function submitStatus(txHash: string, srcChainKey: string): Promise
   const row = (raw.data ?? raw) as {
     status: string;
     userMessage?: string;
+    abandonedAt?: string;
+    relayedForRefundAt?: string;
+    intentCancelled?: boolean;
     result?: { dstIntentTxHash?: string; fillTxHash?: string };
   };
   return {
@@ -80,5 +89,8 @@ export async function submitStatus(txHash: string, srcChainKey: string): Promise
     hubTxHash: row.result?.dstIntentTxHash,
     fillTxHash: row.result?.fillTxHash,
     userMessage: row.userMessage,
+    abandonedAt: row.abandonedAt,
+    relayedForRefundAt: row.relayedForRefundAt,
+    intentCancelled: row.intentCancelled,
   };
 }

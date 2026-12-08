@@ -11,7 +11,13 @@ import { forgetPending, listPending, updatePending, type PendingSweep } from '@/
  * Returned items: sweeps that left a wallet and have not been seen filling.
  * Each can be re-handed to SODAX (idempotent /submit-tx) or cancelled for a
  * refund to the source network (/intents/cancel, signed by the same wallet).
+ * Cancel is only offered while the intent is still open: the status row's
+ * `intentCancelled` is not true and `relayedForRefundAt` is not set.
  */
+function isOpen(p: Pick<PendingSweep, 'intentCancelled' | 'relayedForRefundAt'>) {
+  return p.intentCancelled !== true && !p.relayedForRefundAt;
+}
+
 export function Returned({ providers }: { providers: Providers }) {
   const [items, setItems] = useState<PendingSweep[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
@@ -26,7 +32,12 @@ export function Returned({ providers }: { providers: Providers }) {
         if (st.status === 'solved') {
           forgetPending(p.txHash);
           setMsg((m) => ({ ...m, [p.txHash]: { text: 'Filled. Cleared from this list.', ok: true } }));
-        } else updatePending(p.txHash, { status: st.status });
+        } else
+          updatePending(p.txHash, {
+            status: st.abandonedAt && st.status !== 'failed' ? 'abandoned' : st.status,
+            intentCancelled: st.intentCancelled,
+            relayedForRefundAt: st.relayedForRefundAt,
+          });
       } catch {
         /* not known yet: leave it */
       }
@@ -47,6 +58,22 @@ export function Returned({ providers }: { providers: Providers }) {
         await resubmit(p);
         setMsg((m) => ({ ...m, [p.txHash]: { text: 'Handed to SODAX again. Status updates on the next check.', ok: true } }));
       } else {
+        // Re-check right before signing: never build a cancel for an intent that is no longer open.
+        const st = await submitStatus(p.txHash, p.srcChainKey).catch(() => null);
+        if (st) {
+          updatePending(p.txHash, { intentCancelled: st.intentCancelled, relayedForRefundAt: st.relayedForRefundAt });
+          if (!isOpen(st)) {
+            setMsg((m) => ({
+              ...m,
+              [p.txHash]: {
+                text: st.relayedForRefundAt
+                  ? 'A refund was already relayed for this one. Nothing to cancel.'
+                  : 'This intent is already cancelled. Nothing to cancel.',
+              },
+            }));
+            return;
+          }
+        }
         const hash = await cancelSweep(p.srcChainKey, p.intent, providers);
         forgetPending(p.txHash);
         setMsg((m) => ({ ...m, [p.txHash]: { text: `Cancelled. Refund tx ${short(hash)} on ${chainName(p.srcChainKey)}.`, ok: true } }));
@@ -95,9 +122,15 @@ export function Returned({ providers }: { providers: Providers }) {
                   <button className="btn btn--small" disabled={busy === p.txHash} onClick={() => act(p, 'retry')}>
                     Hand off again
                   </button>{' '}
-                  <button className="btn btn--small" disabled={busy === p.txHash} onClick={() => act(p, 'cancel')}>
-                    Cancel for refund
-                  </button>
+                  {p.relayedForRefundAt ? (
+                    <span className="note note--ok">Refund relayed {new Date(p.relayedForRefundAt).toLocaleString()}</span>
+                  ) : p.intentCancelled === true ? (
+                    <span className="note note--ok">Already cancelled</span>
+                  ) : (
+                    <button className="btn btn--small" disabled={busy === p.txHash} onClick={() => act(p, 'cancel')}>
+                      Cancel for refund
+                    </button>
+                  )}
                 </td>
               </tr>
             );
