@@ -169,9 +169,9 @@ img {
   --fg: var(--canary);
 }
 .btn--solid:hover {
-  --bg: var(--stamp);
-  --fg: var(--paper);
-  --bd: var(--stamp);
+  --bg: var(--form);
+  --fg: var(--canary);
+  --bd: var(--form);
 }
 .btn--small {
   min-height: 36px;
@@ -494,6 +494,11 @@ img {
   color: var(--carbon);
   border-bottom: var(--rule) solid var(--form);
   background: var(--canary-deep);
+}
+.micr span + span::before {
+  content: '·';
+  margin-right: 28px;
+  color: var(--form);
 }
 .micr b {
   font-weight: 700;
@@ -980,8 +985,8 @@ img {
   background: var(--paper);
 }
 .banner--demo {
-  border-color: var(--stamp);
-  background: color-mix(in srgb, var(--stamp) 10%, var(--canary));
+  border-color: var(--form);
+  background: var(--form-06);
 }
 .banner--warn {
   border-color: var(--red);
@@ -1113,7 +1118,7 @@ img {
   vertical-align: 2px;
 }
 .pill--stock {
-  color: var(--stamp);
+  color: var(--carbon);
 }
 .pill--dust {
   color: var(--carbon-50);

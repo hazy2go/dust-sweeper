@@ -154,19 +154,19 @@ export default async function Home() {
 
         <div className="micr" aria-label="Live counts from the SODAX API">
           <span>
-            <i>⑆</i> <b>{reg ? networks.length : '—'}</b> networks
+            <b>{reg ? networks.length : '—'}</b> networks
           </span>
           <span>
-            <i>⑆</i> <b>{reg ? families : '—'}</b> wallet families
+            <b>{reg ? families : '—'}</b> wallet families
           </span>
           <span>
-            <i>⑈</i> <b>{reg ? reg.tokens.length : '—'}</b> swappable tokens
+            <b>{reg ? reg.tokens.length : '—'}</b> swappable tokens
           </span>
           <span>
-            <i>⑈</i> <b>{reg ? stockCount : '—'}</b> stock listings
+            <b>{reg ? stockCount : '—'}</b> stock listings
           </span>
           <span>
-            <i>⑉</i> read live from api.sodax.com
+            read live from api.sodax.com
           </span>
         </div>
 
@@ -251,7 +251,6 @@ export default async function Home() {
             </div>
             <div className="steps">
               <div className="step">
-                <span className="step__n">1 of 3</span>
                 <h3>Scan</h3>
                 <p>
                   Connect any wallets you have: EVM, Solana, Sui, Stellar, XRP, Bitcoin, NEAR and more. We read only
@@ -260,7 +259,6 @@ export default async function Home() {
                 </p>
               </div>
               <div className="step">
-                <span className="step__n">2 of 3</span>
                 <h3>Endorse</h3>
                 <p>
                   Tick the fragments, pick one token on one network. The teller window shows value, fees, net, and
@@ -268,7 +266,6 @@ export default async function Home() {
                 </p>
               </div>
               <div className="step">
-                <span className="step__n">3 of 3</span>
                 <h3>Deposit</h3>
                 <p>
                   Fragments clear one at a time. Each row gets its stamp when the solvers fill it. One failure never

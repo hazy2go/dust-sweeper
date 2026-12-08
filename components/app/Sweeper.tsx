@@ -403,7 +403,6 @@ export function Sweeper({ demo }: { demo: boolean }) {
         <div className="teller-backdrop" role="dialog" aria-modal="true" aria-labelledby="teller-title" onClick={() => setTeller(false)}>
           <div className="teller" onClick={(e) => e.stopPropagation()}>
             <div className="teller__head">
-              <span className="label">Teller window</span>
               <h2 id="teller-title">Before you sign</h2>
             </div>
             <div className="teller__body">

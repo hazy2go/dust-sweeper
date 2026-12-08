@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T00:00:00Z",
+  "title": "Design System: Just Sweep It",
+  "extensions": {
+    "colorMeta": {
+      "canary": { "role": "neutral", "displayName": "Canary Carbonless", "canonical": "#f2dc5d", "tonalRamp": ["#3a3310", "#5e531a", "#857526", "#ad9933", "#d4bc42", "#f2dc5d", "#f7e98f", "#fbf4c7"] },
+      "canary-deep": { "role": "neutral", "displayName": "Deep Canary", "canonical": "#e9cf3f" },
+      "paper": { "role": "neutral", "displayName": "White Original", "canonical": "#f6f7f2" },
+      "pink": { "role": "neutral", "displayName": "Returned Pink", "canonical": "#f3c6cc" },
+      "form": { "role": "primary", "displayName": "Bank-Green Form Ink", "canonical": "#1d5a47", "tonalRamp": ["#0b241c", "#123a2e", "#1d5a47", "#2f7660", "#4d917b", "#7aae9c", "#adcdc1", "#dfece6"] },
+      "carbon": { "role": "secondary", "displayName": "Carbon Blue-Black", "canonical": "#18213f", "tonalRamp": ["#0c1020", "#18213f", "#2a3559", "#434f75", "#646f92", "#8d96b1", "#bcc2d3", "#e6e9f0"] },
+      "stamp": { "role": "tertiary", "displayName": "Teller-Stamp Violet", "canonical": "#5636a3", "tonalRamp": ["#22154a", "#3a2675", "#5636a3", "#6f52b8", "#8c74c9", "#ac9bd9", "#cfc4ea", "#ede8f7"] },
+      "red": { "role": "tertiary", "displayName": "Returned-Item Red", "canonical": "#b8231a", "tonalRamp": ["#4a0e0a", "#7a1711", "#b8231a", "#cf4a3f", "#de7369", "#ea9d95", "#f3c6c1", "#fae9e7"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Hook", "purpose": "Landing hook only; heavy condensed caps." },
+      "headline": { "displayName": "Sheet Heading", "purpose": "Back-of-ticket section headings, uppercase." },
+      "title": { "displayName": "Sheet Title", "purpose": "App titles, panel and teller heads, step heads, uppercase." },
+      "body": { "displayName": "Body", "purpose": "Ledes, intros, notes." },
+      "label": { "displayName": "Form Label", "purpose": "Printed form words: column heads, field and totals labels, uppercase, form green." },
+      "figure": { "displayName": "Written Figure", "purpose": "Every amount, count, address, ticker; tabular, slashed zero." },
+      "button": { "displayName": "Button", "purpose": "Button and nav caps." }
+    },
+    "shadows": [
+      { "name": "teller-lift", "value": "0 24px 60px -20px rgba(24, 33, 63, 0.55)", "purpose": "Only the teller-window modal, over a carbon 55% scrim." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Write-in reveal, color fades, progress fill." },
+      { "name": "write", "value": "520ms clip-path inset(0 100% 0 0) to inset(0), delay i*110ms + 250ms", "purpose": "Figures write in left to right." },
+      { "name": "thunk", "value": "420ms cubic-bezier(0.22, 1, 0.36, 1), scale 1.9 blur 3px to 1, delay 1.5s", "purpose": "The stamp lands after the figures." },
+      { "name": "fade", "value": "160ms", "purpose": "Button background and color changes." }
+    ],
+    "breakpoints": [
+      { "name": "mast", "value": "760px" },
+      { "name": "sheet", "value": "860px" },
+      { "name": "app", "value": "920px" },
+      { "name": "ticket", "value": "960px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid carbon box; the main action on the signature line and deposit bar.",
+      "html": "<button class=\"ds-btn ds-btn-solid\">Open the sweeper</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 2px solid var(--carbon, #18213f); background: transparent; color: var(--carbon, #18213f); font-family: var(--font-archivo), 'Arial Narrow', sans-serif; font-stretch: 80%; font-weight: 800; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 160ms cubic-bezier(0.16,1,0.3,1), color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-solid { background: var(--carbon, #18213f); color: var(--canary, #f2dc5d); } .ds-btn-solid:hover { background: var(--stamp, #5636a3); border-color: var(--stamp, #5636a3); color: var(--paper, #f6f7f2); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--stamp, #5636a3); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Carbon-outlined box; secondary actions such as the demo.",
+      "html": "<button class=\"ds-btn-outline\">Run the demo</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 2px solid var(--carbon, #18213f); background: transparent; color: var(--carbon, #18213f); font-family: var(--font-archivo), 'Arial Narrow', sans-serif; font-stretch: 80%; font-weight: 800; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 160ms, color 160ms; } .ds-btn-outline:hover { background: var(--carbon, #18213f); color: var(--canary, #f2dc5d); } .ds-btn-outline:focus-visible { outline: 2px solid var(--stamp, #5636a3); outline-offset: 3px; }"
+    },
+    {
+      "name": "Form Tabs",
+      "kind": "nav",
+      "refersTo": "nav-tab",
+      "description": "Masthead nav as printed form tabs.",
+      "html": "<nav class=\"ds-tabs\"><a href=\"#\" aria-current=\"page\">Sweeper</a><a href=\"#\">Demo</a><a href=\"#\">Fees</a></nav>",
+      "css": ".ds-tabs { display: inline-flex; border: 1.5px solid var(--form, #1d5a47); background: var(--canary, #f2dc5d); } .ds-tabs a { padding: 9px 14px; font-family: var(--font-archivo), sans-serif; font-stretch: 80%; font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; color: var(--form, #1d5a47); border-left: 1.5px solid var(--form, #1d5a47); } .ds-tabs a:first-child { border-left: 0; } .ds-tabs a:hover, .ds-tabs a[aria-current='page'] { background: var(--form, #1d5a47); color: var(--canary, #f2dc5d); } .ds-tabs a:focus-visible { outline: 2px solid var(--stamp, #5636a3); outline-offset: 3px; }"
+    },
+    {
+      "name": "Totals Box",
+      "kind": "card",
+      "refersTo": "net-deposit-box",
+      "description": "Ruled totals ending in the solid green NET DEPOSIT band.",
+      "html": "<div class=\"ds-totals\"><div>Total</div><div>$41.61</div><div>Less fees, est.</div><div class=\"ds-est\">−$0.54</div><div class=\"ds-net\">Net deposit · USDC on Base</div><div class=\"ds-net ds-net-v\">≈ $41.07</div></div>",
+      "css": ".ds-totals { display: grid; grid-template-columns: 1fr auto; border: 1.5px solid var(--form, #1d5a47); background: var(--canary, #f2dc5d); color: var(--carbon, #18213f); max-width: 420px; } .ds-totals > div { padding: 8px 12px; border-bottom: 1px solid rgba(29,90,71,0.3); } .ds-totals > div:nth-child(odd) { font-family: var(--font-archivo), sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--form, #1d5a47); border-right: 1px solid rgba(29,90,71,0.3); } .ds-totals > div:nth-child(even) { text-align: right; font-family: var(--font-martian), ui-monospace, monospace; font-variant-numeric: tabular-nums; } .ds-est { color: rgba(24,33,63,0.72); } .ds-totals > .ds-net { background: var(--form, #1d5a47); color: var(--canary, #f2dc5d); border-bottom: 0; } .ds-net-v { font-size: 28px; font-weight: 700; }"
+    },
+    {
+      "name": "Row State Stamps",
+      "kind": "chip",
+      "description": "Per-row clearing state, one ink each: done violet, failed red, queued faded.",
+      "html": "<span class=\"ds-state ds-done\">Cleared</span> <span class=\"ds-state ds-failed\">Returned</span> <span class=\"ds-state ds-queued\">Queued</span>",
+      "css": ".ds-state { display: inline-flex; font-family: var(--font-archivo), sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-right: 12px; } .ds-done { color: var(--stamp, #5636a3); border: 2px solid var(--stamp, #5636a3); padding: 1px 6px; transform: rotate(-4deg); } .ds-failed { color: var(--red, #b8231a); border: 2px solid var(--red, #b8231a); padding: 1px 6px; transform: rotate(3deg); } .ds-queued { color: rgba(24,33,63,0.52); }"
+    },
+    {
+      "name": "Ticker Chip",
+      "kind": "chip",
+      "description": "Mono ticker in a carbon box.",
+      "html": "<span class=\"ds-tick\">NVDAx</span>",
+      "css": ".ds-tick { display: inline-block; font-family: var(--font-martian), ui-monospace, monospace; font-size: 12px; font-weight: 600; padding: 3px 7px; border: 1px solid var(--carbon, #18213f); color: var(--carbon, #18213f); } .ds-tick:hover { background: var(--carbon, #18213f); color: var(--paper, #f6f7f2); }"
+    },
+    {
+      "name": "Ticket Checkbox",
+      "kind": "input",
+      "description": "Square carbon tick box for selecting fragments.",
+      "html": "<input type=\"checkbox\" class=\"ds-check\" checked aria-label=\"Select\">",
+      "css": ".ds-check { appearance: none; width: 20px; height: 20px; border: 2px solid var(--carbon, #18213f); background: var(--paper, #f6f7f2); display: inline-grid; place-items: center; margin: 0; cursor: pointer; } .ds-check:checked { background: var(--carbon, #18213f); } .ds-check:checked::after { content: ''; width: 9px; height: 5px; border-left: 2px solid var(--canary, #f2dc5d); border-bottom: 2px solid var(--canary, #f2dc5d); transform: rotate(-45deg) translate(1px, -1px); } .ds-check:focus-visible { outline: 2px solid var(--stamp, #5636a3); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Deposit Ticket",
+    "overview": "Every surface is a printed carbonless bank form being filled in. The form is printed in one bank-green ink (rules, labels, boxes, nav tabs); everything the customer writes, every figure and every amount, is in carbon blue-black; the teller's violet rubber stamp marks what cleared; returned-item red marks what came back. Type mass carries the value: there is no stock imagery, no gradients, no glow. Many line items from many networks total into one net deposit, and the layout always reads as rows into a total.\n\nThe landing (Persuade) is one full-width ticket: hook in heavy condensed caps on the left, written line items and a green NET DEPOSIT box on the right, a signature line holding the actions, and a MICR band of live counts. The back of the ticket switches to the white original sheet. The app (Operate: /sweep, /fees) is the teller window: a sticky account-holder panel, the ticket as a white table on canary, and a carbon deposit bar pinned to the bottom.",
+    "keyCharacteristics": [
+      "Canary ground, white sheets for working tables, pink copy for returned items.",
+      "Square, ruled, boxed: 1.5px green rules divide everything; no radius.",
+      "Heavy condensed Archivo caps for display, Martian Mono tabular for every figure.",
+      "One ink per state: green form, carbon written, violet cleared, red returned.",
+      "One authored motion: figures write in left to right, then the stamp lands."
+    ],
+    "rules": [
+      { "name": "The One Ink Per State Rule", "body": "Form is green, figures are carbon, cleared is violet, returned is red. A new state picks one of these inks; it never introduces a fifth.", "section": "colors" },
+      { "name": "The Known vs Estimated Rule", "body": "Known figures print in solid carbon; estimates print in carbon-70 and carry \"est.\" or \"≈\". Never present an estimate in full ink.", "section": "colors" },
+      { "name": "The Written Figure Rule", "body": "Any number a user reads as money, count, or address is Martian Mono with tabular nums. Never set figures in Archivo.", "section": "typography" },
+      { "name": "The Width Axis Rule", "body": "Hierarchy is carried by width as much as size: the bigger the role, the narrower the stretch (62% hook, 70% titles, 80% buttons). Do not substitute a separate condensed family.", "section": "typography" },
+      { "name": "The Paper Not Glass Rule", "body": "Surfaces are flat sheets. Shadow is reserved for a modal that physically sits over the ticket.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do print structure in form green and write every figure in carbon Martian Mono with tabular nums.",
+      "Do end every list of amounts in a total, and the total in a solid green NET DEPOSIT box.",
+      "Do mark estimates with carbon-70 and \"est.\" or \"≈\".",
+      "Do use the violet stamp for cleared outcomes and red, boxed and rotated, for returned ones.",
+      "Do keep corners square and divide space with 1.5px green rules."
+    ],
+    "donts": [
+      "Don't use a dark neon hero, glowing CTA, or chain-logo marquee; this world refuses the category default.",
+      "Don't add gradients, glass, blur panels, or rounded cards.",
+      "Don't introduce a new state color or use red for anything but failure.",
+      "Don't add a second authored animation; the write-in and the stamp are the only choreography.",
+      "Don't put stock imagery on the ticket; type mass carries the value."
+    ]
+  }
+}
