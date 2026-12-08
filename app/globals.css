@@ -295,6 +295,48 @@ img {
   .mast__form {
     display: none;
   }
+  .mast {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .mast__word {
+    font-size: 18px;
+  }
+  .mast__stamp {
+    width: 34px;
+    height: 34px;
+  }
+  .mast__nav a {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+}
+html,
+body {
+  overflow-x: clip;
+}
+.items {
+  table-layout: auto;
+}
+@media (max-width: 560px) {
+  .items th,
+  .items td {
+    padding: 8px 6px;
+  }
+  .tok__chain {
+    display: none;
+  }
+  .depositbar {
+    padding: 10px 12px;
+    gap: 8px 14px;
+  }
+  .depositbar select,
+  .addr-input {
+    max-width: 150px;
+  }
+  .banner {
+    font-size: 14px;
+  }
 }
 
 /* ---------- landing: the ticket ---------- */
@@ -303,7 +345,7 @@ img {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   border-bottom: var(--rule) solid var(--form);
-  min-height: calc(100svh - 74px - 120px);
+  min-height: min(calc(100svh - 74px - 120px), 820px);
 }
 .ticket__hook {
   padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 48px);
@@ -429,8 +471,8 @@ img {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
 }
-.totals > .totals__net-l,
-.totals > .totals__net-v {
+.totals > div.totals__net-l,
+.totals > div.totals__net-v {
   border-bottom: 0;
   background: var(--form);
   color: var(--canary);
@@ -853,6 +895,7 @@ img {
   display: grid;
   grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
   align-items: start;
+  align-content: start;
 }
 .panel {
   border-right: var(--rule) solid var(--form);
@@ -1398,7 +1441,7 @@ img {
 
 @media (max-width: 920px) {
   .app__body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .panel {
     position: static;
@@ -1458,4 +1501,30 @@ img {
 }
 .returned-box {
   margin-top: 48px;
+}
+
+.items-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+@media (max-width: 560px) {
+  .mast__word {
+    font-size: 16px;
+  }
+  .mast__brand {
+    gap: 8px;
+    min-width: 0;
+  }
+  .hide-xs {
+    display: none;
+  }
+  .banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 920px) {
+  .work {
+    padding-bottom: 260px;
+  }
 }

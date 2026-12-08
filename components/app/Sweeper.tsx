@@ -223,6 +223,7 @@ export function Sweeper({ demo }: { demo: boolean }) {
             )}
           </div>
         )}
+        <div className="items-wrap">
         <table className="items">
           <thead>
             <tr>
@@ -230,7 +231,7 @@ export function Sweeper({ demo }: { demo: boolean }) {
                 <span className="visually-hidden">Include</span>
               </th>
               <th scope="col">Fragment</th>
-              <th scope="col" className="r">
+              <th scope="col" className="r hide-xs">
                 Amount
               </th>
               <th scope="col" className="r">
@@ -263,7 +264,7 @@ export function Sweeper({ demo }: { demo: boolean }) {
                     <TokenCell f={f} />
                     {same && <p className="row-error" style={{ color: 'var(--form)' }}>Already the deposit token.</p>}
                   </td>
-                  <td className="r">
+                  <td className="r hide-xs">
                     <span className="num">{amt(f.amount)}</span>
                   </td>
                   <td className="r">
@@ -304,6 +305,7 @@ export function Sweeper({ demo }: { demo: boolean }) {
             })}
           </tbody>
         </table>
+        </div>
         {hidden > 0 && (
           <p className="dustline note">
             {hidden} fragment{hidden > 1 ? 's' : ''} held back as dust (fees would take most of it) or unpriced.{' '}

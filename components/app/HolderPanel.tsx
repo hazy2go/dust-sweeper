@@ -16,8 +16,9 @@ function FamilyRow({ family, networks }: { family: Family; networks: string[] })
   const disconnect = useXDisconnect();
   const [err, setErr] = useState<string | null>(null);
 
-  const installed = connectors.filter((c) => c.isInstalled);
-  const list = installed.length ? installed : connectors.slice(0, 3);
+  const unique = connectors.filter((c, i) => connectors.findIndex((d) => d.name === c.name) === i);
+  const installed = unique.filter((c) => c.isInstalled);
+  const list = installed.length ? installed : unique.slice(0, 3);
   const live = networks.length;
 
   return (
@@ -26,7 +27,7 @@ function FamilyRow({ family, networks }: { family: Family; networks: string[] })
         <span>
           <span className="holder__fam">{FAMILY_LABEL[family] ?? family}</span>{' '}
           <span className="holder__chains">
-            {live > 1 ? `${live} networks` : live === 1 ? chainName(networks[0]) : 'no tokens yet'}
+            {live > 1 ? `${live} networks` : live === 1 ? chainName(networks[0]) : ''}
           </span>
         </span>
         {account.address && (
