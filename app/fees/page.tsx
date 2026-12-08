@@ -1,14 +1,20 @@
-'use client';
+import type { Metadata } from 'next';
+import { Masthead } from '@/components/Masthead';
+import { ClientRoot } from '@/components/app/ClientRoot';
+import { Fees } from '@/components/app/Fees';
 
-import dynamic from 'next/dynamic';
-import { AppLoading } from '@/components/AppLoading';
-
-// Same dynamic-island pattern as /sweep — see app/sweep/page.tsx.
-const FeesApp = dynamic(() => import('./FeesApp'), {
-  ssr: false,
-  loading: () => <AppLoading label="Opening fees & recovery…" />,
-});
+export const metadata: Metadata = {
+  title: 'Fees and recovery',
+  description: 'Partner fee statement, fee claiming, and hub recovery for Just Sweep It.',
+};
 
 export default function FeesPage() {
-  return <FeesApp />;
+  return (
+    <div className="app">
+      <Masthead current="fees" />
+      <ClientRoot fallback={<p className="loading">Opening the statement…</p>}>
+        <Fees />
+      </ClientRoot>
+    </div>
+  );
 }

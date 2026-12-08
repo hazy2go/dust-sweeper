@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.3.0 · 2026-12-08
+
+Rebuilt on the SODAX HTTP API and `@sodax/wallet-sdk-react` 2.4.0.
+
+- Every network and token the API lists (28 networks, 572 tokens at release), no hard-coded chain or token lists
+- All 14 wallet families enabled; scan runs per family (server for EVM/Solana, wallet kit for the rest)
+- Swap flow moved from the SDK to the API submit-tx flow, via a keyed same-origin proxy that stamps the 0.15% partner fee
+- Prices from the SODAX oracle (CoinGecko removed)
+- Tokenized stocks and ETFs listed by network on the landing page and selectable as a deposit token
+- Returned items: re-hand-off or cancel (`intents/cancel`) for sweeps that did not fill
+- `/fees` reads the partner summary from the API; hub recovery and fee claiming keep `@sodax/sdk` 2.4.0 (no HTTP endpoint), loaded only there
+- New identity: the deposit ticket (canary carbonless form, teller stamp logo), new landing, app UI, favicon and OG image
+- Next.js 16.5, `@sodax/dapp-kit` removed
+
 ## v0.2.0 — "First Yen" · 2026-06-05
 
 **The headline: first real sweeps executed, first fees earned. The product works.**

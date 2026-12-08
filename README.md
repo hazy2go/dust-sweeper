@@ -1,34 +1,39 @@
 # Just Sweep It
 
-Cross-chain **consolidator** built on the SODAX SDK. Connect wallets across EVM chains
-and Solana, discover scattered balances, and sweep selected fragments into **one token,
-one chain, one tap**. Earns a **0.15% partner fee** on every swap (accrues on the Sonic hub).
+Find the leftover balances in every wallet you own, on every network SODAX swaps on, and sweep the
+ones you pick into one token on one network. Stocks and ETFs included. 0.15% partner fee, non-custodial.
 
-> Honest scope: SODAX swaps a small canonical token set per chain, so this consolidates
-> major-asset fragments (ETH/USDC/BTC/SOL/…), not arbitrary spam tokens.
+Live: https://just-sweep-it-app.vercel.app · Demo (no wallet): https://just-sweep-it-app.vercel.app/sweep?demo=1
 
-## Stack
-- Next.js 15 (App Router) · React 19 · TypeScript
-- `@sodax/sdk` · `@sodax/wallet-sdk-react` · `@sodax/dapp-kit` — all `2.0.0-rc.8`
-- v1 chains: Ethereum, Base, Arbitrum, Optimism, Polygon, BNB, Avalanche, **Solana**
+## How it works
 
-## Architecture
-- `lib/sodax/*` — chains, read-only server Sodax client, swap-token matcher
-- `lib/balances/*` — EVM (Alchemy) + Solana (Helius) discovery, CoinGecko pricing, viability filter
-- `lib/engine/*` — state machine, per-token executor (quote → approve → swap), sequential
-  queue (one failure never aborts the batch), localStorage persistence + recovery backstop
-- `app/sweep` — Discover → Review (gate) → Execute · `app/fees` — partner earnings + recovery
-- `docs/sodax-api-notes.md` — verified rc.8 API surface
+- **Registry**: networks and tokens come from `GET /v1/swaps/tokens`; prices from `GET /v1/be/oracle/latest`
+  joined on each token's hub asset. Stocks are flagged from the API (`isRwa`, plus xStock / Robinhood Token names).
+  Nothing is hard-coded.
+- **Wallets**: `@sodax/wallet-sdk-react` 2.4.0 with all 14 families enabled (EVM x15, Solana, Sui, Stellar, ICON,
+  Injective, NEAR, Stacks, Bitcoin, Tron, XRP, TON, Zcash, Cardano).
+- **Scan**: EVM and Solana on the server (`/api/discover`, Alchemy / Helius, public RPC fallback); every other
+  family in the browser through the kit's `XService.getBalances`.
+- **Sweep**: each fragment runs the SODAX API submit-tx flow (quote, deadline, allowance/check, approve, trustline,
+  intents, sign, submit-tx, submit-tx/status) through a same-origin proxy (`app/api/sodax/[...path]`) that holds the
+  key and stamps the partner fee.
+- **Recovery**: unfilled intents are re-handed (`submit-tx` is idempotent) or cancelled with `intents/cancel`.
+- **The one SDK exception**: the HTTP API has no endpoint for hub-wallet balances/withdrawal or partner fee claiming,
+  so `/fees` lazy-loads `@sodax/sdk` 2.4.0 for those two actions only (`lib/hub/sdk.ts`).
+
+## Layout
+
+- `app/page.tsx`: landing (live counts, every network, every stock listing)
+- `app/sweep`, `components/app/Sweeper.tsx`: scan, select, teller window, clearing queue, returned items
+- `app/fees`, `components/app/Fees.tsx`: partner fee statement, claim, hub recovery
+- `lib/sweep/*`: API client, per-family signing, executor, queue, pending-sweep persistence
+- `lib/server/*`: keyed SODAX fetch, registry, discovery, rate limit
 
 ## Run
+
 ```bash
 pnpm install
-cp .env.example .env.local   # add ALCHEMY_API_KEY + HELIUS_API_KEY at minimum
-pnpm dev                     # http://localhost:3000
+cp .env.example .env.local   # SODAX_API_KEY at minimum
+pnpm dev                     # http://localhost:3302
 pnpm typecheck && pnpm test && pnpm build
-pnpm spike:fee               # Phase-0 partner-fee assertion (no network)
 ```
-
-The teaser/coming-soon page lives in `teaser/` (deployed separately).
-
-Built on `@sodax/sdk@2.0.0-rc.8`.
